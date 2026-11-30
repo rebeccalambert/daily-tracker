@@ -1,28 +1,8 @@
-import type { DailyState, PrayerRequest, TodoItem } from '../types'
+import type { DailyState, TodoItem } from '../types'
 import type { DayEvent } from './calendarDay'
 import { addDays } from './date'
 
 export const DEMO_MAIN_TASK = 'Finish job applications'
-
-const DEMO_PRAYER_ID_FAMILY = 'demo-prayer-family'
-const DEMO_PRAYER_ID_JOB_SEARCH = 'demo-prayer-job-search'
-const DEMO_PRAYER_ID_HEALING = 'demo-prayer-healing'
-const DEMO_PRAYER_ID_TRIP = 'demo-prayer-trip'
-const DEMO_PRAYER_ID_WISDOM = 'demo-prayer-wisdom'
-
-/** Static, portfolio-appropriate prayer fixture — a believable mix of daily/weekly/date types. */
-export function buildDemoPrayerRequests(): PrayerRequest[] {
-  return [
-    { id: DEMO_PRAYER_ID_FAMILY, name: 'Family near and far', type: 'daily' },
-    { id: DEMO_PRAYER_ID_JOB_SEARCH, name: 'Peace during the job search', type: 'daily' },
-    { id: DEMO_PRAYER_ID_HEALING, name: "A friend's recovery", type: 'weekly', weekday: 'Wednesday' },
-    { id: DEMO_PRAYER_ID_WISDOM, name: 'Wisdom for a big decision', type: 'weekly', weekday: 'Sunday' },
-    { id: DEMO_PRAYER_ID_TRIP, name: 'Safe travel for a friend', type: 'date', dateValue: '2026-08-02' },
-  ]
-}
-
-/** Ids marked as already checked off today, for buildDemoDailyState's completedPrayerIds. */
-const DEMO_PRAYERS_DONE_TODAY = [DEMO_PRAYER_ID_FAMILY]
 
 /** Static, believable Habitica-shaped todos — completed, due today, overdue, and one undated
  * backlog item. Due dates are computed relative to `todayISO` (passed in at activation time)
@@ -69,7 +49,7 @@ export function buildDemoDailyState(dateISO: string): DailyState {
     mainTaskText: DEMO_MAIN_TASK,
     mainTaskSource: 'manual',
     mainTaskCompleted: null,
-    completedPrayerIds: DEMO_PRAYERS_DONE_TODAY,
+    completedPrayerIds: [],
     homeTodoOrder: [],
     homePrayerOrder: [],
     blockersNotes: '',

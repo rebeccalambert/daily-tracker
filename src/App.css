@@ -55,6 +55,12 @@
   gap: 0.5rem;
 }
 
+/* A toggle that's locked (e.g. Prayer mode in Demo Mode) reads as blocked off, not just a greyed box. */
+.feature-toggle:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .feature-toggle input {
   display: inline-block;
   width: auto;
@@ -269,6 +275,16 @@ button:disabled {
   color: var(--ink);
   cursor: pointer;
   text-align: left;
+}
+
+/* Non-interactive variant, e.g. the Prayer placeholder shown while Prayer mode is off. */
+.section-header.static {
+  margin: 0;
+  cursor: default;
+}
+
+.section-body > .tab-caption:first-child {
+  margin-top: 0;
 }
 
 .chevron {

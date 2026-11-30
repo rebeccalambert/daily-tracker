@@ -7,6 +7,7 @@ import { isTodoRelevantOnHome } from '../lib/homeVisibility'
 import { todayISO } from '../lib/date'
 import { getTodayEvents, formatEventTime, type DayEvent } from '../lib/calendarDay'
 import { isGoogleConnected } from '../lib/googleAuth'
+import { isDemoMode } from '../lib/storage'
 import type { FeatureKey } from '../lib/featureVisibility'
 import type { DailyState, TodoItem } from '../types'
 
@@ -141,7 +142,7 @@ export default function Home({ daily, onPersist: persist, onEndDay, visibility }
           </div>
         ) : null)}
 
-      {visibility.prayer && (
+      {visibility.prayer ? (
         <PrayerDropdown
           prayers={prayers}
           completedIds={daily.completedPrayerIds}
@@ -151,6 +152,16 @@ export default function Home({ daily, onPersist: persist, onEndDay, visibility }
           onToggle={togglePrayer}
           onReorder={newOrder => persist({ homePrayerOrder: newOrder })}
         />
+      ) : (
+        // Same header as the live section so the layout doesn't shift when Prayer mode is toggled.
+        <div className="section">
+          <h2 className="section-header static">Prayer Request</h2>
+          <div className="section-body">
+            <p className="tab-caption">
+              {isDemoMode() ? 'Not available in demo mode' : 'Turn on prayer mode to access'}
+            </p>
+          </div>
+        </div>
       )}
 
       {visibility.todos &&
