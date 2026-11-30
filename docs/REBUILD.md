@@ -68,7 +68,7 @@ The full reasoning is in [`ITEM_MODEL_SPEC.md`](../ITEM_MODEL_SPEC.md). The ones
 
 ## Ticket status
 
-Tracked on a private Notion board ("Daily — Backend Rebuild").
+Tracked on a private Notion board, [Daily — Backend Rebuild](https://app.notion.com/p/97784ef2cddd4dd98bca8edea23d38e1).
 
 | # | Ticket | State |
 |---|---|---|
@@ -137,7 +137,7 @@ Everything below is for picking the project back up; none of it is needed to rea
 | Database (Neon, free tier) | https://console.neon.tech |
 | Static site (GitHub Pages) | https://rebeccalambert.github.io/daily-tracker/ (served from the `gh-pages` branch, built from `main`) |
 | Google OAuth client | https://console.cloud.google.com → *APIs & Services* → *Credentials* (client name "Daily Tracker Web") |
-| Ticket board | Notion, "Daily — Backend Rebuild" (private) |
+| Ticket board | [Notion: Daily — Backend Rebuild](https://app.notion.com/p/97784ef2cddd4dd98bca8edea23d38e1) (private; ticket numbers in this doc match the board) |
 
 - **Free-tier behaviour:** Render spins the API down after a period of inactivity, so the first request after a gap is slow. Neon scales to zero when idle. Both resume on the next request.
 - **Environment variable names** (values live in Render, Neon and local `.env` files, never in git):
