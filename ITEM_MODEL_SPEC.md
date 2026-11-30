@@ -2,7 +2,7 @@
 
 Companion to `README.md`: the data model for the backend rebuild that replaces Habitica as the source of truth for To-Dos. Worked out field by field, with the reasoning kept alongside each call, before any backend code was written. Also doubles as the bird's-eye build plan this project is being worked against.
 
-**Status:** backend live and deployed. To-Dos work end to end against it. Frontend is mid-rebuild of the Home dashboard around this model — see the project board for current phase.
+**Status:** paused (2026-11-30). The backend is deployed, To-Dos work end to end against it, and the Home dashboard is built on it. What's left, and how to resume, is in [`docs/REBUILD.md`](docs/REBUILD.md).
 
 ## Why one shared model
 
@@ -135,4 +135,4 @@ Deliberately **not** in this rebuild: websockets or any real-time sync. Phone an
 
 ---
 
-*Last updated 2026-09-11.*
+*Last updated 2026-11-30.*

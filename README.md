@@ -1,6 +1,8 @@
 # Daily
 
-A personal daily dashboard: one main task, today's to-dos, and a glance at the day's calendar, in one low-friction view. Originally built and shared as a portfolio project during a front-end job search; currently mid-rebuild, prioritizing a usable daily tool — see *Where this stands* below before treating anything here as a finished feature list.
+> **Status: paused (2026-11-30).** This is the `rebuild` branch, a backend rewrite that is **not merged and not deployed**. The finished, deployed app is on `main`. What was built, what was decided and how to resume are in [`docs/REBUILD.md`](docs/REBUILD.md).
+
+A personal daily dashboard: one main task, today's to-dos, and a glance at the day's calendar, in one low-friction view. Originally built and shared as a portfolio project during a front-end job search; the rebuild is now paused. See *Where this stands* below before treating anything here as a finished feature list.
 
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
@@ -13,16 +15,17 @@ A personal daily dashboard: one main task, today's to-dos, and a glance at the d
 
 The recurring problem: no single daily record of what got done, what didn't, and where the friction was. That record used to be scattered across a third-party habit-tracking app, a calendar, and memory. Daily pulls those threads into one place instead — a real backend the app owns, not a patchwork of other services' data models.
 
-## Where this stands (2026-09-11)
+## Where this stands (paused 2026-11-30)
 
-Mid-rebuild: the original version (Habitica-synced to-dos, Google Sheets as a daily log, a Prayer Requests feature, a standalone Calendar tab) has been torn out — not migrated, removed entirely — in favor of a real backend and a simpler, more focused app. Currently:
+The original version (Habitica-synced to-dos, Google Sheets as a daily log, Prayer Requests, a standalone Calendar tab) was torn out, not migrated, in favor of a real backend and a simpler, more focused app. As of the pause:
 
-- **To-Dos**: done. Full CRUD against the real backend, with the full recurrence picker (once/daily/weekly/monthly/yearly).
-- **Home**: in progress. Will be a real "today" dashboard — a manually-set main task, a read-only glance at the day's Google Calendar events, and today's to-dos — but the calendar and to-dos widgets are currently placeholders while the rebuild works through them piece by piece.
-- **Settings**: backend login and Google Calendar connect both work. Demo Mode is a visible placeholder only — not rebuilt yet, deliberately deferred until the app's new shape settles.
-- **Calendar**: read-only, Home-only by design going forward — there's no standalone Calendar tab anymore.
+- **To-Dos:** done. Full CRUD against the real backend, with the full recurrence picker (once/daily/weekly/monthly/yearly), a Backlog, and a Completed Today section.
+- **Home:** built. A manually-set main task (still stored locally), a read-only Google Calendar widget (everything in progress, the next event, and a "See more" list), and today's to-dos with drag-to-reorder persisted on the item.
+- **Settings:** backend login and Google Calendar connect both work. Demo Mode is a visible placeholder only, not rebuilt.
+- **Calendar:** read-only and Home-only; there's no standalone Calendar tab.
+- **Not done:** the main task on the backend, frontend tests and CI, delete confirmation, Demo Mode and the final deploy. See [Remaining work](docs/REBUILD.md#remaining-work).
 
-The live demo link below currently reflects the pre-rebuild version, not this in-progress state — it'll be repointed once the rebuild reaches a mergeable state.
+The live demo below is the original app from `main`; the rebuild is not deployed there.
 
 **[Live demo →](https://rebeccalambert.github.io/daily-tracker/)**
 
@@ -78,4 +81,4 @@ Needs a Client ID from [Google Cloud Console](https://console.cloud.google.com) 
 
 ---
 
-*Actively being rebuilt.*
+*Paused. See [`docs/REBUILD.md`](docs/REBUILD.md) to resume.*
