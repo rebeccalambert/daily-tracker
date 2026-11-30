@@ -271,6 +271,16 @@ button:disabled {
   text-align: left;
 }
 
+/* Non-interactive variant, e.g. the Prayer placeholder shown while Prayer mode is off. */
+.section-header.static {
+  margin: 0;
+  cursor: default;
+}
+
+.section-body > .tab-caption:first-child {
+  margin-top: 0;
+}
+
 .chevron {
   color: var(--muted);
   font-size: 13px;
