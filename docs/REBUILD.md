@@ -121,6 +121,7 @@ In the order I'd do it:
 
 - `main` is the original, flat single-package app and `rebuild` is the monorepo, so the merge shows the old root `src/` as deleted and `frontend/src/` as added. Expect a large but mostly mechanical diff.
 - `main` has commits `rebuild` lacks (the decisions-log untracking, plus the cleanup changes that landed after the pause). Merge `main` into `rebuild` first and resolve there.
+- **Expected conflicts.** A dry-run merge of the cleanup branch with `rebuild` (2026-11-30) conflicts in `README.md`, `.gitignore`, and the Demo Mode and Prayer-toggle files changed after the pause (`src/lib/demoData.ts`, `demoMode.ts`, `featureVisibility.ts`, `src/pages/Home.tsx`, `Settings.tsx`). `rebuild` deletes those features, so keep its side; the Prayer toggle is moot there. `README.md` needs a rewrite that keeps this README's engineering notes and the rebuild's status. This file and `ITEM_MODEL_SPEC.md` are identical on both branches and merge cleanly.
 - `npm run deploy` (`gh-pages`) moves into `frontend/`. Confirm it still publishes to the `gh-pages` branch from that location.
 - Rebuild `frontend/.env` for production: `VITE_GOOGLE_CLIENT_ID` and `VITE_API_BASE_URL`. Vite bakes these in at build time.
 - Verify Render, Neon and the Pages origin talk to each other end to end. The API currently uses `cors()` with defaults (any origin), so decide whether to restrict it to the Pages origin.
