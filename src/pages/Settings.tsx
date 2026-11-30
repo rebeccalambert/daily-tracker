@@ -3,7 +3,12 @@ import { getItem, setItem, isDemoMode } from '../lib/storage'
 import type { HabiticaCredentials } from '../lib/habitica'
 import { connectGoogle, disconnectGoogle, isGoogleConnected } from '../lib/googleAuth'
 import { getDailyLogSheetUrl } from '../lib/sheets'
-import { getFeatureVisibility, setFeatureVisibility, type FeatureKey } from '../lib/featureVisibility'
+import {
+  getFeatureVisibility,
+  setFeatureVisibility,
+  DEMO_DISABLED_FEATURES,
+  type FeatureKey,
+} from '../lib/featureVisibility'
 import { enableDemoMode, disableDemoMode } from '../lib/demoMode'
 
 interface SettingsProps {
@@ -18,7 +23,7 @@ interface SettingsProps {
 }
 
 const FEATURE_LABELS: Record<FeatureKey, string> = {
-  prayer: 'Prayer Requests',
+  prayer: 'Prayer mode',
   todos: 'To-Dos',
   calendar: 'Calendar',
 }
@@ -153,16 +158,29 @@ export default function Settings({ onConnectionsChanged, onVisibilityChanged, on
       <div className="settings-group">
         <h3>Features</h3>
         <p className="tab-caption">Turn a feature off to hide it everywhere without losing its data.</p>
-        {(Object.keys(FEATURE_LABELS) as FeatureKey[]).map(key => (
-          <label key={key} className="feature-toggle">
-            <input
-              type="checkbox"
-              checked={visibility[key]}
-              onChange={e => handleVisibilityToggle(key, e.target.checked)}
-            />
-            {FEATURE_LABELS[key]}
-          </label>
-        ))}
+        {(Object.keys(FEATURE_LABELS) as FeatureKey[]).map(key => {
+          const lockedInDemo = demoMode && DEMO_DISABLED_FEATURES.includes(key)
+          const noteId = `feature-note-${key}`
+          return (
+            <div key={key}>
+              <label className="feature-toggle">
+                <input
+                  type="checkbox"
+                  checked={visibility[key]}
+                  disabled={lockedInDemo}
+                  aria-describedby={lockedInDemo ? noteId : undefined}
+                  onChange={e => handleVisibilityToggle(key, e.target.checked)}
+                />
+                {FEATURE_LABELS[key]}
+              </label>
+              {lockedInDemo && (
+                <p id={noteId} className="tab-caption">
+                  {FEATURE_LABELS[key]} is not available in demo mode.
+                </p>
+              )}
+            </div>
+          )
+        })}
       </div>
     </section>
   )
